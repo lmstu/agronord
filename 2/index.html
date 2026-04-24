@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АгроТех — Сельхозтехника для вашего урожая</title>
+    <meta name="description" content="Надежное сельскохозяйственное оборудование: тракторы, комбайны, навесное оборудование. Доставка по всей России.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --green: #228B22;
+            --green-dark: #1a6b1a;
+            --green-darker: #145214;
+            --orange: #FF8C00;
+            --orange-hover: #FF7700;
+            --beige: #F8F8F5;
+            --brown: #3E2723;
+            --brown-light: #5D4037;
+            --white: #FFFFFF;
+            --border: #ddd;
+            --gray: #6b6b6b;
+            --gray-light: #999;
+            --shadow: 0 2px 12px rgba(0,0,0,0.08);
+            --shadow-hover: 0 6px 24px rgba(0,0,0,0.12);
+            --radius: 4px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            color: var(--brown);
+            background: var(--beige);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== TOP BAR ===== */
+        .top-bar {
+            background: var(--green-darker);
+            color: var(--white);
+            font-size: 13px;
+            padding: 6px 0;
+        }
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .top-bar a {
+            color: var(--white);
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .top-bar a:hover { opacity: 0.8; }
+        .top-bar-left, .top-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .top-bar i { margin-right: 5px; font-size: 11px; }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: box-shadow 0.3s;
+        }
+        .header.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
+        .header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 12px;
+            padding-bottom: 12px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--brown);
+        }
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--green);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 20px;
+        }
+        .logo-text {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .logo-text span { color: var(--green); }
+
+        .nav { display: flex; align-items: center; gap: 4px; }
+        .nav a {
+            text-decoration: none;
+            color: var(--brown);
+            font-size: 15px;
+            font-weight: 400;
+            padding: 8px 14px;
+            border-radius: var(--radius);
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .nav a:hover { background: var(--beige); color: var(--green); }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .btn-fav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: none;
+            border: 1px solid var(--border);
+            padding: 8px 14px;
+            border-radius: var(--radius);
+            font-size: 14px;
+            color: var(--brown);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            position: relative;
+        }
+        .btn-fav:hover { border-color: var(--green); color: var(--green); }
+        .btn-fav .fav-count {
+            background: var(--orange);
+            color: var(--white);
+            font-size: 11px;
+            font-weight: 700;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: -6px;
+            right: -6px;
+        }
+        .btn-call {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--orange);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .btn-call:hover {
+            background: var(--orange-hover);
+            box-shadow: 0 4px 12px rgba(255,140,0,0.3);
+            transform: translateY(-1px);
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+        .burger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--brown);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+        .burger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .burger.active span:nth-child(2) { opacity: 0; }
+        .burger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .mobile-nav.open { display: block; opacity: 1; }
+        .mobile-nav-panel {
+            position: absolute;
+            top: 0; right: 0;
+            width: 280px;
+            height: 100%;
+            background: var(--white);
+            padding: 24px;
+            transform: translateX(100%);
+            transition: transform 0.3s;
+            overflow-y: auto;
+        }
+        .mobile-nav.open .mobile-nav-panel { transform: translateX(0); }
+        .mobile-nav-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--brown);
+            cursor: pointer;
+            margin-bottom: 24px;
+        }
+        .mobile-nav-panel a {
+            display: block;
+            padding: 12px 0;
+            color: var(--brown);
+            text-decoration: none;
+            font-size: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        .mobile-nav-panel a:hover { color: var(--green); }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            min-height: 560px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            background: var(--green-darker);
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://picsum.photos/seed/agrofield42/1600/700.jpg') center/cover no-repeat;
+            filter: brightness(0.3);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 60px 20px;
+            max-width: 750px;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,140,0,0.15);
+            border: 1px solid rgba(255,140,0,0.4);
+            color: var(--orange);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 16px;
+            letter-spacing: 2px;
+            line-height: 1.15;
+        }
+        .hero p {
+            font-size: 18px;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--orange);
+            color: var(--white);
+            padding: 14px 32px;
+            border-radius: var(--radius);
+            font-size: 16px;
+            font-weight: 500;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-primary:hover {
+            background: var(--orange-hover);
+            box-shadow: 0 4px 16px rgba(255,140,0,0.35);
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            border: 2px solid rgba(255,255,255,0.5);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: var(--radius);
+            font-size: 16px;
+            font-weight: 400;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-secondary:hover {
+            border-color: var(--white);
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+        }
+
+        .hero-advantages {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 48px;
+            flex-wrap: wrap;
+        }
+        .hero-advantage {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: rgba(255,255,255,0.85);
+            font-size: 14px;
+        }
+        .hero-advantage i {
+            color: var(--orange);
+            font-size: 18px;
+        }
+
+        /* ===== SECTION ===== */
+        .section { padding: 70px 0; }
+        .section-title {
+            font-size: 36px;
+            font-weight: 500;
+            color: var(--brown);
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        .section-subtitle {
+            font-size: 16px;
+            color: var(--gray);
+            text-align: center;
+            margin-bottom: 48px;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .section-header .section-title { text-align: left; margin-bottom: 0; }
+        .link-all {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--green);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: gap 0.2s;
+        }
+        .link-all:hover { gap: 10px; }
+
+        /* ===== CATEGORIES ===== */
+        .categories { background: var(--white); }
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .category-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius);
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .category-card img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .category-card:hover img { transform: scale(1.08); }
+        .category-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.1) 60%);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            transition: background 0.3s;
+        }
+        .category-card:hover .category-overlay {
+            background: linear-gradient(to top, rgba(255,140,0,0.8) 0%, rgba(255,140,0,0.2) 60%);
+        }
+        .category-name {
+            color: var(--white);
+            font-size: 18px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .category-name i {
+            opacity: 0;
+            transform: translateX(-8px);
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        .category-card:hover .category-name i { opacity: 1; transform: translateX(0); }
+
+        /* ===== PRODUCTS ===== */
+        .products { background: var(--beige); }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .product-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .product-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-4px);
+            border-color: transparent;
+        }
+        .product-badge {
+            position: absolute;
+            top: 12px; left: 12px;
+            background: var(--orange);
+            color: var(--white);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 3px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            z-index: 2;
+        }
+        .product-img-wrap {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+        }
+        .product-img-wrap img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .product-card:hover .product-img-wrap img { transform: scale(1.06); }
+        .product-fav-btn {
+            position: absolute;
+            top: 12px; right: 12px;
+            width: 34px; height: 34px;
+            background: var(--white);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--gray);
+            transition: all 0.2s;
+            z-index: 2;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .product-fav-btn:hover, .product-fav-btn.active { color: #e53935; }
+        .product-info { padding: 16px; }
+        .product-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--brown);
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        .product-specs { list-style: none; margin-bottom: 14px; }
+        .product-specs li {
+            font-size: 13px;
+            color: var(--gray);
+            padding: 3px 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .product-specs li::before {
+            content: '';
+            width: 4px; height: 4px;
+            background: var(--green);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .product-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background: var(--green);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .product-btn:hover { background: var(--green-dark); }
+
+        /* ===== ADVANTAGES ===== */
+        .advantages { background: var(--white); }
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+        }
+        .advantage-card { text-align: center; padding: 20px; }
+        .advantage-icon {
+            width: 64px; height: 64px;
+            background: rgba(255,140,0,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 24px;
+            color: var(--orange);
+            transition: all 0.3s;
+        }
+        .advantage-card:hover .advantage-icon {
+            background: var(--orange);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+        .advantage-card h4 {
+            font-size: 17px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--brown);
+        }
+        .advantage-card p {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* ===== CTA FORM ===== */
+        .cta-form {
+            background: var(--green);
+            padding: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-form::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -10%;
+            width: 400px; height: 400px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 50%;
+        }
+        .cta-form::after {
+            content: '';
+            position: absolute;
+            bottom: -30%; left: -5%;
+            width: 300px; height: 300px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 50%;
+        }
+        .cta-form .container { position: relative; z-index: 2; }
+        .cta-form .section-title { color: var(--white); }
+        .cta-form .section-subtitle { color: rgba(255,255,255,0.75); }
+        .cta-form-row {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .cta-form-row input,
+        .cta-form-row select {
+            border: none;
+            padding: 14px 18px;
+            border-radius: var(--radius);
+            font-size: 15px;
+            font-family: 'Roboto', sans-serif;
+            background: rgba(255,255,255,0.15);
+            color: var(--white);
+            outline: none;
+            transition: background 0.2s;
+            min-width: 0;
+        }
+        .cta-form-row input::placeholder { color: rgba(255,255,255,0.5); }
+        .cta-form-row input:focus,
+        .cta-form-row select:focus { background: rgba(255,255,255,0.25); }
+        .cta-form-row select option { color: var(--brown); background: var(--white); }
+        .cta-form-row .btn-primary { flex-shrink: 0; }
+
+        /* ===== CLIENTS ===== */
+        .clients { background: var(--white); }
+        .clients-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .client-logo {
+            width: 140px; height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: grayscale(100%);
+            opacity: 0.5;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .client-logo:hover { filter: grayscale(0%); opacity: 1; }
+        .client-placeholder {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--gray-light);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--brown);
+            color: rgba(255,255,255,0.7);
+            padding: 48px 0 0;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .footer h5 {
+            color: var(--white);
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+        .footer p, .footer li, .footer a { font-size: 14px; line-height: 1.7; }
+        .footer a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer a:hover { color: var(--orange); }
+        .footer-contacts p { margin-bottom: 8px; }
+        .footer-contacts i { width: 18px; color: var(--orange); margin-right: 8px; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 6px; }
+        .footer-social { display: flex; gap: 12px; margin-top: 16px; }
+        .footer-social a {
+            width: 38px; height: 38px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            transition: all 0.2s;
+        }
+        .footer-social a:hover {
+            background: var(--orange);
+            border-color: var(--orange);
+            color: var(--white);
+        }
+        .footer-bottom {
+            text-align: center;
+            padding: 20px 0;
+            font-size: 13px;
+            color: rgba(255,255,255,0.35);
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal {
+            background: var(--white);
+            border-radius: 8px;
+            max-width: 440px;
+            width: 100%;
+            padding: 32px;
+            position: relative;
+            animation: modalIn 0.3s;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal-close {
+            position: absolute;
+            top: 16px; right: 16px;
+            background: none; border: none;
+            font-size: 20px;
+            color: var(--gray);
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .modal-close:hover { color: var(--brown); }
+        .modal h3 { font-size: 22px; font-weight: 500; margin-bottom: 8px; }
+        .modal p { font-size: 14px; color: var(--gray); margin-bottom: 24px; }
+        .modal .form-group { margin-bottom: 14px; }
+        .modal label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: var(--brown);
+        }
+        .modal input, .modal textarea {
+            width: 100%;
+            border: 1px solid var(--border);
+            padding: 12px 14px;
+            border-radius: var(--radius);
+            font-size: 15px;
+            font-family: 'Roboto', sans-serif;
+            color: var(--brown);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .modal input:focus, .modal textarea:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(34,139,34,0.1);
+        }
+        .modal .btn-primary { width: 100%; justify-content: center; margin-top: 8px; }
+        .modal .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 14px;
+            font-size: 13px;
+            color: var(--gray);
+        }
+        .modal .checkbox-group input[type="checkbox"] { width: auto; margin-top: 3px; }
+
+        /* ===== TOAST ===== */
+        .toast-container {
+            position: fixed;
+            top: 80px; right: 20px;
+            z-index: 4000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .toast {
+            background: var(--white);
+            border-left: 4px solid var(--green);
+            padding: 14px 20px;
+            border-radius: var(--radius);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            font-size: 14px;
+            color: var(--brown);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: toastIn 0.3s, toastOut 0.3s 2.7s forwards;
+            max-width: 360px;
+        }
+        .toast i { color: var(--green); font-size: 18px; }
+        @keyframes toastIn { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes toastOut { from { opacity: 1; } to { opacity: 0; transform: translateX(40px); } }
+
+        /* ===== SCROLL TOP ===== */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px; right: 30px;
+            width: 44px; height: 44px;
+            background: var(--green);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 900;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(34,139,34,0.3);
+        }
+        .scroll-top:hover { background: var(--green-dark); transform: translateY(-2px); }
+        .scroll-top.show { display: flex; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 991px) {
+            .nav { display: none; }
+            .burger { display: flex; }
+            .btn-fav span.fav-text { display: none; }
+            .hero h1 { font-size: 36px; }
+            .hero p { font-size: 16px; }
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
+            .advantages-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .cta-form-row input, .cta-form-row select { flex: 1 1 180px; }
+        }
+        @media (max-width: 767px) {
+            .top-bar-right { display: none; }
+            .hero { min-height: 420px; }
+            .hero h1 { font-size: 28px; letter-spacing: 1px; }
+            .hero p { font-size: 15px; margin-bottom: 24px; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .hero-advantages { gap: 20px; margin-top: 32px; }
+            .hero-advantage { font-size: 13px; }
+            .categories-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .section { padding: 48px 0; }
+            .section-title { font-size: 28px; }
+            .products-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+            .advantages-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+            .clients-grid { gap: 24px; }
+            .client-logo { width: 100px; height: 40px; }
+            .cta-form-row { flex-direction: column; }
+            .cta-form-row input, .cta-form-row select { width: 100%; }
+            .modal { padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Верхняя информационная панель -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left">
+                <a href="tel:+78001234567"><i class="fas fa-phone"></i> +7 (800) 123-45-67</a>
+                <a href="mailto:info@agro-tech.ru"><i class="fas fa-envelope"></i> info@agro-tech.ru</a>
+            </div>
+            <div class="top-bar-right">
+                <span><i class="fas fa-clock"></i> Пн-Пт: 9:00-18:00</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Шапка -->
+    <header class="header" id="header">
+        <div class="container">
+            <a href="#" class="logo">
+                <img src="../logo.svg" alt="АгроТех" style="height: 50px;">
+            </a>
+            <nav class="nav">
+                <a href="#">Главная</a>
+                <a href="#categories">Каталог</a>
+                <a href="#advantages">О нас</a>
+                <a href="#footer">Контакты</a>
+                <a href="#">Доставка</a>
+                <a href="#">Сервис</a>
+                <a href="#">Отзывы</a>
+            </nav>
+            <div class="header-actions">
+                <a href="#" class="btn-fav" id="favBtn">
+                    <i class="fas fa-heart"></i>
+                    <span class="fav-text">Избранное</span>
+                    <span class="fav-count" id="favCount">0</span>
+                </a>
+                <button class="btn-call" id="callBtn">
+                    <i class="fas fa-phone"></i>
+                    Заказать звонок
+                </button>
+                <button class="burger" id="burger" aria-label="Меню">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Мобильное меню -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-panel">
+            <button class="mobile-nav-close" id="mobileNavClose"><i class="fas fa-times"></i></button>
+            <a href="#">Главная</a>
+            <a href="#categories">Каталог</a>
+            <a href="#advantages">О нас</a>
+            <a href="#footer">Контакты</a>
+            <a href="#">Доставка</a>
+            <a href="#">Сервис</a>
+            <a href="#">Отзывы</a>
+            <a href="#" style="color:var(--green);margin-top:16px;font-weight:500;">
+                <i class="fas fa-heart" style="margin-right:8px;"></i>Избранное
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-badge">Официальный дистрибьютор</div>
+            <h1>СЕЛЬХОЗТЕХНИКА</h1>
+            <p>Надежное оборудование для вашего урожая. Тракторы, комбайны и навесное оборудование от ведущих производителей с гарантией и сервисом.</p>
+            <div class="hero-buttons">
+                <a href="#categories" class="btn-primary"><i class="fas fa-th-large"></i> Каталог техники</a>
+                <a href="#" class="btn-secondary" id="priceBtn"><i class="fas fa-file-pdf"></i> Получить прайс-лист</a>
+            </div>
+            <div class="hero-advantages">
+                <div class="hero-advantage"><i class="fas fa-truck"></i> Доставка по РФ</div>
+                <div class="hero-advantage"><i class="fas fa-shield-halved"></i> Гарантия до 3 лет</div>
+                <div class="hero-advantage"><i class="fas fa-wrench"></i> Сервисное обслуживание</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Категории -->
+    <section class="section categories" id="categories">
+        <div class="container">
+            <h2 class="section-title">Категории техники</h2>
+            <p class="section-subtitle">Выберите нужный тип оборудования из нашего каталога</p>
+            <div class="categories-grid">
+                <a href="#" class="category-card">
+                    <img src="https://picsum.photos/seed/tractor77/600/450.jpg" alt="Тракторы">
+                    <div class="category-overlay"><span class="category-name">Тракторы <i class="fas fa-arrow-right"></i></span></div>
+                </a>
+                <a href="#" class="category-card">
+                    <img src="https://picsum.photos/seed/combine88/600/450.jpg" alt="Комбайны">
+                    <div class="category-overlay"><span class="category-name">Комбайны <i class="fas fa-arrow-right"></i></span></div>
+                </a>
+                <a href="#" class="category-card">
+                    <img src="https://picsum.photos/seed/plow99/600/450.jpg" alt="Навесное оборудование">
+                    <div class="category-overlay"><span class="category-name">Навесное оборудование <i class="fas fa-arrow-right"></i></span></div>
+                </a>
+                <a href="#" class="category-card">
+                    <img src="https://picsum.photos/seed/seeder44/600/450.jpg" alt="Сеялки">
+                    <div class="category-overlay"><span class="category-name">Сеялки <i class="fas fa-arrow-right"></i></span></div>
+                </a>
+                <a href="#" class="category-card">
+                    <img src="https://picsum.photos/seed/sprayer55/600/450.jpg" alt="Опрыскиватели">
+                    <div class="category-overlay"><span class="category-name">Опрыскиватели <i class="fas fa-arrow-right"></i></span></div>
+                </a>
+                <a href="#" class="category-card">
+                    <img src="https://picsum.photos/seed/loader66/600/450.jpg" alt="Погрузчики">
+                    <div class="category-overlay"><span class="category-name">Погрузчики <i class="fas fa-arrow-right"></i></span></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Популярная техника -->
+    <section class="section products" id="products">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Популярная техника</h2>
+                <a href="#" class="link-all">Весь каталог <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Почему выбирают нас -->
+    <section class="section advantages" id="advantages">
+        <div class="container">
+            <h2 class="section-title">Почему выбирают нас</h2>
+            <p class="section-subtitle">Более 12 лет помогаем агропредприятиям выбирать надежную технику</p>
+            <div class="advantages-grid">
+                <div class="advantage-card">
+                    <div class="advantage-icon"><i class="fas fa-certificate"></i></div>
+                    <h4>Официальный дилер</h4>
+                    <p>Работаем напрямую с заводами-производителями, гарантируем подлинность техники и запчастей</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon"><i class="fas fa-hand-holding-dollar"></i></div>
+                    <h4>Выгодные условия</h4>
+                    <p>Лизинг и рассрочка от 0%. Помогаем оформить субсидии и господдержку для агробизнеса</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon"><i class="fas fa-screwdriver-wrench"></i></div>
+                    <h4>Сервис 24/7</h4>
+                    <p>Выездные бригады, мобильные мастерские и склад запчастей для быстрого ремонта в поле</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon"><i class="fas fa-map-location-dot"></i></div>
+                    <h4>Доставка по всей РФ</h4>
+                    <p>Бережная транспортировка техники автовозами и тралами в любой регион страны</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Форма быстрой заявки -->
+    <section class="cta-form" id="cta">
+        <div class="container">
+            <h2 class="section-title">Нужна консультация?</h2>
+            <p class="section-subtitle">Оставьте заявку и наш специалист подберет оптимальное решение под ваши задачи</p>
+            <form class="cta-form-row" id="ctaForm">
+                <input type="text" name="name" placeholder="Ваше имя" required>
+                <input type="tel" name="phone" placeholder="Телефон" required>
+                <select name="type">
+                    <option value="" disabled selected>Выберите технику</option>
+                    <option value="tractor">Трактор</option>
+                    <option value="combine">Комбайн</option>
+                    <option value="attachment">Навесное оборудование</option>
+                    <option value="seeder">Сеялка</option>
+                    <option value="sprayer">Опрыскиватель</option>
+                    <option value="loader">Погрузчик</option>
+                    <option value="other">Другое</option>
+                </select>
+                <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i> Отправить</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Наши клиенты -->
+    <section class="section clients">
+        <div class="container">
+            <h2 class="section-title">Нам доверяют</h2>
+            <p class="section-subtitle">Сотрудничаем с ведущими агропредприятиями России</p>
+            <div class="clients-grid">
+                <div class="client-logo"><span class="client-placeholder">Агро-Сфера</span></div>
+                <div class="client-logo"><span class="client-placeholder">Золотое Поле</span></div>
+                <div class="client-logo"><span class="client-placeholder">РусАгро</span></div>
+                <div class="client-logo"><span class="client-placeholder">Мираторг</span></div>
+                <div class="client-logo"><span class="client-placeholder">Белгранкорм</span></div>
+                <div class="client-logo"><span class="client-placeholder">Прогресс</span></div>
+                <div class="client-logo"><span class="client-placeholder">Степной</span></div>
+                <div class="client-logo"><span class="client-placeholder">АгроХолдинг</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-contacts">
+                    <h5>Контакты</h5>
+                    <p><i class="fas fa-phone"></i> <a href="tel:+78001234567">+7 (800) 123-45-67</a></p>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:info@agro-tech.ru">info@agro-tech.ru</a></p>
+                    <p><i class="fas fa-location-dot"></i> г. Москва, ул. Сельскохозяйственная, д. 15</p>
+                    <p><i class="fas fa-clock"></i> Пн-Пт: 9:00-18:00, Сб: 10:00-15:00</p>
+                </div>
+                <div>
+                    <h5>Быстрые ссылки</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Каталог техники</a></li>
+                        <li><a href="#">Условия доставки</a></li>
+                        <li><a href="#">Сервисное обслуживание</a></li>
+                        <li><a href="#">Лизинг и рассрочка</a></li>
+                        <li><a href="#">Отзывы клиентов</a></li>
+                        <li><a href="#">Политика конфиденциальности</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Социальные сети</h5>
+                    <p style="margin-bottom: 12px;">Подписывайтесь на наши соцсети, чтобы первыми узнавать о новинках и акциях</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="VK"><i class="fab fa-vk"></i></a>
+                        <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">&copy; 2024 АгроТех. Все права защищены.</div>
+        </div>
+    </footer>
+
+    <!-- Модалка «Заказать звонок» -->
+    <div class="modal-overlay" id="callModal">
+        <div class="modal">
+            <button class="modal-close" id="callModalClose"><i class="fas fa-times"></i></button>
+            <h3>Заказать звонок</h3>
+            <p>Оставьте номер и мы перезвоним вам в течение 15 минут</p>
+            <form id="callForm">
+                <div class="form-group">
+                    <label for="callName">Ваше имя</label>
+                    <input type="text" id="callName" placeholder="Как к вам обращаться" required>
+                </div>
+                <div class="form-group">
+                    <label for="callPhone">Телефон</label>
+                    <input type="tel" id="callPhone" placeholder="+7 (___) ___-__-__" required>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="callAgree" required>
+                    <label for="callAgree">Согласен на обработку персональных данных</label>
+                </div>
+                <button type="submit" class="btn-primary">Перезвоните мне</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модалка «Прайс-лист» -->
+    <div class="modal-overlay" id="priceModal">
+        <div class="modal">
+            <button class="modal-close" id="priceModalClose"><i class="fas fa-times"></i></button>
+            <h3>Получить прайс-лист</h3>
+            <p>Заполните форму и мы отправим актуальный прайс-лист на вашу почту</p>
+            <form id="priceForm">
+                <div class="form-group">
+                    <label for="priceName">Ваше имя</label>
+                    <input type="text" id="priceName" placeholder="Как к вам обращаться" required>
+                </div>
+                <div class="form-group">
+                    <label for="priceEmail">Email</label>
+                    <input type="email" id="priceEmail" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="pricePhone">Телефон</label>
+                    <input type="tel" id="pricePhone" placeholder="+7 (___) ___-__-__">
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="priceAgree" required>
+                    <label for="priceAgree">Согласен на обработку персональных данных</label>
+                </div>
+                <button type="submit" class="btn-primary"><i class="fas fa-file-pdf"></i> Получить прайс-лист</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Тосты -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Кнопка наверх -->
+    <button class="scroll-top" id="scrollTop" aria-label="Наверх"><i class="fas fa-arrow-up"></i></button>
+
+    <script>
+        /* ===== Данные товаров ===== */
+        var products = [
+            { id: 1, name: 'John Deere 6175M', badge: 'Хит', img: 'https://picsum.photos/seed/jd6175/500/375.jpg', specs: ['175 л.с.', '6.8 л, дизель', '4x4, AutoQuad+'] },
+            { id: 2, name: 'Беларус-3022', badge: 'Хит', img: 'https://picsum.photos/seed/bel3022/500/375.jpg', specs: ['220 л.с.', '7.12 л, дизель', '24+24 передачи'] },
+            { id: 3, name: 'Claas Lexion 770', badge: 'Хит', img: 'https://picsum.photos/seed/cl770/500/375.jpg', specs: ['453 л.с.', 'Зерноуборочный', 'Бункер 12 500 л'] },
+            { id: 4, name: 'К-701М «Кировец»', badge: 'Хит', img: 'https://picsum.photos/seed/kirov701/500/375.jpg', specs: ['300 л.с.', 'V-8 дизель', 'Сдвоенные колеса'] }
+        ];
+
+        /* ===== Избранное ===== */
+        var favorites = [];
+        try { favorites = JSON.parse(localStorage.getItem('agrotech_fav') || '[]'); } catch(e) {}
+
+        function updateFavCount() {
+            document.getElementById('favCount').textContent = favorites.length;
+        }
+
+        function toggleFav(id) {
+            var idx = favorites.indexOf(id);
+            if (idx > -1) { favorites.splice(idx, 1); showToast('Товар убран из избранного'); }
+            else { favorites.push(id); showToast('Товар добавлен в избранное'); }
+            try { localStorage.setItem('agrotech_fav', JSON.stringify(favorites)); } catch(e) {}
+            updateFavCount();
+            renderProducts();
+        }
+
+        /* ===== Рендер товаров ===== */
+        function renderProducts() {
+            var grid = document.getElementById('productsGrid');
+            var html = '';
+            for (var i = 0; i < products.length; i++) {
+                var p = products[i];
+                var isFav = favorites.indexOf(p.id) > -1;
+                html += '<div class="product-card">'
+                    + (p.badge ? '<div class="product-badge">' + p.badge + '</div>' : '')
+                    + '<div class="product-img-wrap">'
+                    + '<img src="' + p.img + '" alt="' + p.name + '" loading="lazy">'
+                    + '<button class="product-fav-btn' + (isFav ? ' active' : '') + '" onclick="toggleFav(' + p.id + ')" aria-label="В избранное"><i class="fas fa-heart"></i></button>'
+                    + '</div>'
+                    + '<div class="product-info">'
+                    + '<div class="product-name">' + p.name + '</div>'
+                    + '<ul class="product-specs">';
+                for (var j = 0; j < p.specs.length; j++) {
+                    html += '<li>' + p.specs[j] + '</li>';
+                }
+                html += '</ul>'
+                    + '<button class="product-btn" onclick="showToast(\'Открыта карточка: ' + p.name.replace(/'/g, "\\'") + '\')">Подробнее</button>'
+                    + '</div></div>';
+            }
+            grid.innerHTML = html;
+        }
+
+        /* ===== Тосты ===== */
+        function showToast(msg) {
+            var c = document.getElementById('toastContainer');
+            var t = document.createElement('div');
+            t.className = 'toast';
+            t.innerHTML = '<i class="fas fa-check-circle"></i> ' + msg;
+            c.appendChild(t);
+            setTimeout(function() { if (t.parentNode) t.parentNode.removeChild(t); }, 3200);
+        }
+
+        /* ===== Модалки ===== */
+        function openModal(id) {
+            document.getElementById(id).classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('callBtn').addEventListener('click', function() { openModal('callModal'); });
+        document.getElementById('callModalClose').addEventListener('click', function() { closeModal('callModal'); });
+        document.getElementById('callModal').addEventListener('click', function(e) { if (e.target === this) closeModal('callModal'); });
+        document.getElementById('callForm').addEventListener('submit', function(e) {
+            e.preventDefault(); closeModal('callModal'); showToast('Заявка отправлена! Перезвоним в течение 15 минут'); this.reset();
+        });
+
+        document.getElementById('priceBtn').addEventListener('click', function(e) { e.preventDefault(); openModal('priceModal'); });
+        document.getElementById('priceModalClose').addEventListener('click', function() { closeModal('priceModal'); });
+        document.getElementById('priceModal').addEventListener('click', function(e) { if (e.target === this) closeModal('priceModal'); });
+        document.getElementById('priceForm').addEventListener('submit', function(e) {
+            e.preventDefault(); closeModal('priceModal'); showToast('Прайс-лист отправлен на вашу почту'); this.reset();
+        });
+
+        /* ===== Бургер ===== */
+        var burger = document.getElementById('burger');
+        var mobileNav = document.getElementById('mobileNav');
+        burger.addEventListener('click', function() {
+            burger.classList.toggle('active');
+            mobileNav.classList.toggle('open');
+            document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+        });
+        document.getElementById('mobileNavClose').addEventListener('click', function() {
+            burger.classList.remove('active'); mobileNav.classList.remove('open'); document.body.style.overflow = '';
+        });
+        mobileNav.addEventListener('click', function(e) {
+            if (e.target === mobileNav) { burger.classList.remove('active'); mobileNav.classList.remove('open'); document.body.style.overflow = ''; }
+        });
+        var mobileLinks = mobileNav.querySelectorAll('a');
+        for (var i = 0; i < mobileLinks.length; i++) {
+            mobileLinks[i].addEventListener('click', function() {
+                burger.classList.remove('active'); mobileNav.classList.remove('open'); document.body.style.overflow = '';
+            });
+        }
+
+        /* ===== Форма CTA ===== */
+        document.getElementById('ctaForm').addEventListener('submit', function(e) {
+            e.preventDefault(); showToast('Заявка отправлена! Менеджер свяжется с вами'); this.reset();
+        });
+
+        /* ===== Sticky header ===== */
+        var header = document.getElementById('header');
+        window.addEventListener('scroll', function() {
+            header.classList.toggle('scrolled', window.scrollY > 20);
+        }, { passive: true });
+
+        /* ===== Кнопка наверх ===== */
+        var scrollTopBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', function() {
+            scrollTopBtn.classList.toggle('show', window.scrollY > 400);
+        }, { passive: true });
+        scrollTopBtn.addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+        /* ===== Маска телефона ===== */
+        var telInputs = document.querySelectorAll('input[type="tel"]');
+        for (var i = 0; i < telInputs.length; i++) {
+            telInputs[i].addEventListener('input', function() {
+                var val = this.value.replace(/\D/g, '');
+                if (val.length > 0 && (val[0] === '8' || val[0] === '7')) {
+                    val = val.substring(1);
+                    var f = '+7';
+                    if (val.length > 0) f += ' (' + val.substring(0, 3);
+                    if (val.length >= 3) f += ') ' + val.substring(3, 6);
+                    if (val.length >= 6) f += '-' + val.substring(6, 8);
+                    if (val.length >= 8) f += '-' + val.substring(8, 10);
+                    this.value = f;
+                }
+            });
+        }
+
+        /* ===== Escape ===== */
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal('callModal'); closeModal('priceModal');
+                if (mobileNav.classList.contains('open')) { burger.classList.remove('active'); mobileNav.classList.remove('open'); document.body.style.overflow = ''; }
+            }
+        });
+
+        /* ===== Инициализация ===== */
+        updateFavCount();
+        renderProducts();
+    </script>
+</body>
+</html>

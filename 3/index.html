@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АгроТехника — Профессиональное оборудование для вашего хозяйства</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        olive: {
+                            50: '#f4f7e9',
+                            100: '#e6edce',
+                            200: '#cfdc9b',
+                            300: '#b5c56a',
+                            400: '#9ab545',
+                            500: '#6B8E23',
+                            600: '#5a7a1c',
+                            700: '#496518',
+                            800: '#3a5016',
+                            900: '#2f4214',
+                        },
+                        amber: {
+                            400: '#FFD54F',
+                            500: '#FFBF00',
+                            600: '#E5AC00',
+                        },
+                        dark: '#1A1A1A',
+                        gray: {
+                            600: '#666666',
+                            100: '#f0f0f0',
+                            50: '#FAFAFA',
+                        }
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+
+        /* Scroll animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+        .reveal-delay-5 { transition-delay: 0.5s; }
+
+        /* Hero parallax */
+        .hero-bg {
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+        @media (max-width: 768px) {
+            .hero-bg { background-attachment: scroll; }
+        }
+
+        /* Scroll indicator */
+        @keyframes scrollBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+        .scroll-indicator { animation: scrollBounce 2s ease-in-out infinite; }
+
+        /* Card hover lift */
+        .card-lift {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-lift:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.16);
+        }
+
+        /* Image zoom on hover */
+        .img-zoom { transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .group:hover .img-zoom { transform: scale(1.08); }
+
+        /* Gradient overlay */
+        .gradient-overlay {
+            background: linear-gradient(to top, rgba(26,26,26,0.85) 0%, rgba(26,26,26,0.3) 50%, transparent 100%);
+        }
+
+        /* Header scroll state */
+        .header-scrolled {
+            background: rgba(255,255,255,0.95) !important;
+            backdrop-filter: blur(20px) !important;
+            border-bottom: 1px solid #e6edce !important;
+        }
+        .header-scrolled .header-link { color: #1A1A1A !important; }
+        .header-scrolled .header-logo { color: #1A1A1A !important; }
+        .header-scrolled .header-icon { color: #1A1A1A !important; }
+        .header-scrolled .mobile-menu-btn span { background: #1A1A1A !important; }
+
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .mobile-menu.open { transform: translateX(0); }
+
+        /* Toast notification */
+        .toast {
+            animation: toastIn 0.4s ease-out, toastOut 0.4s ease-in 2.2s forwards;
+        }
+        @keyframes toastIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes toastOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        /* Button primary hover */
+        .btn-primary {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(107, 142, 35, 0.4);
+        }
+        .btn-primary:active { transform: translateY(0); }
+
+        .btn-secondary {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-secondary:hover {
+            background: #6B8E23;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* Favorite heart animation */
+        @keyframes heartPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+        .heart-pop { animation: heartPop 0.3s ease-out; }
+
+        /* Stat counter */
+        .stat-number {
+            background: linear-gradient(135deg, #6B8E23, #9ab545);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Category icon hover */
+        .category-item {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .category-item:hover {
+            color: #6B8E23;
+            transform: translateY(-4px);
+        }
+        .category-item:hover .cat-icon-wrap {
+            background: #6B8E23;
+            color: #fff;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FAFAFA; }
+        ::-webkit-scrollbar-thumb { background: #cfdc9b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #6B8E23; }
+
+        /* Form focus */
+        .form-input:focus {
+            border-color: #6B8E23;
+            box-shadow: 0 0 0 3px rgba(107, 142, 35, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-white text-dark font-inter">
+
+    <!-- ============ HEADER ============ -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b border-transparent" style="background: transparent;">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-10 flex items-center justify-between h-16 lg:h-20">
+            <!-- Logo -->
+            <a href="#" class="header-logo text-white font-bold text-xl tracking-tight flex items-center gap-2">
+                <img src="../logo.svg" alt="АГРОТЕХНИКА" class="h-12">
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden lg:flex items-center gap-8">
+                <a href="#catalog" class="header-link text-white/90 hover:text-amber-400 text-sm font-medium transition-colors">Каталог</a>
+                <a href="#about" class="header-link text-white/90 hover:text-amber-400 text-sm font-medium transition-colors">О нас</a>
+                <a href="#advantages" class="header-link text-white/90 hover:text-amber-400 text-sm font-medium transition-colors">Сервис</a>
+                <a href="#contacts" class="header-link text-white/90 hover:text-amber-400 text-sm font-medium transition-colors">Контакты</a>
+            </nav>
+
+            <!-- Right actions -->
+            <div class="flex items-center gap-4">
+                <!-- Favorite -->
+                <button id="favBtn" class="relative header-icon text-white hover:text-amber-400 transition-colors">
+                    <i data-lucide="heart" class="w-5 h-5"></i>
+                    <span id="favCount" class="absolute -top-2 -right-2 w-4 h-4 bg-amber-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center hidden">0</span>
+                </button>
+                <!-- Phone -->
+                <a href="tel:+78001234567" class="hidden md:flex items-center gap-2 header-icon text-white hover:text-amber-400 transition-colors text-sm font-medium">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                    +7 (800) 123-45-67
+                </a>
+                <!-- Mobile menu button -->
+                <button id="mobileMenuBtn" class="mobile-menu-btn lg:hidden flex flex-col gap-1.5 p-1">
+                    <span class="block w-5 h-0.5 bg-white transition-all duration-300 origin-center"></span>
+                    <span class="block w-5 h-0.5 bg-white transition-all duration-300"></span>
+                    <span class="block w-5 h-0.5 bg-white transition-all duration-300 origin-center"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-72 h-full bg-white z-[60] shadow-2xl">
+        <div class="p-6">
+            <button id="closeMobileMenu" class="mb-8 text-gray-600 hover:text-dark">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <nav class="flex flex-col gap-4">
+                <a href="#catalog" class="text-lg font-medium text-dark hover:text-olive-500 transition-colors mobile-nav-link">Каталог</a>
+                <a href="#about" class="text-lg font-medium text-dark hover:text-olive-500 transition-colors mobile-nav-link">О нас</a>
+                <a href="#advantages" class="text-lg font-medium text-dark hover:text-olive-500 transition-colors mobile-nav-link">Сервис</a>
+                <a href="#contacts" class="text-lg font-medium text-dark hover:text-olive-500 transition-colors mobile-nav-link">Контакты</a>
+                <hr class="my-4 border-gray-100">
+                <a href="tel:+78001234567" class="flex items-center gap-2 text-olive-500 font-semibold">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                    +7 (800) 123-45-67
+                </a>
+            </nav>
+        </div>
+    </div>
+    <div id="mobileOverlay" class="fixed inset-0 bg-black/40 z-[55] hidden"></div>
+
+    <!-- ============ HERO ============ -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background -->
+        <div class="absolute inset-0 hero-bg" style="background-image: url('https://picsum.photos/seed/agro-field-tractor/1920/1080.jpg');"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-black/60"></div>
+
+        <!-- Content -->
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+            <div class="reveal active">
+                <span class="inline-block text-amber-400 text-sm font-semibold tracking-[0.2em] uppercase mb-6">Профессиональное оборудование</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold text-white tracking-tight leading-[1.1] mb-6 reveal active" style="animation-delay:0.1s">
+                АГРОТЕХНИКА
+            </h1>
+            <p class="text-lg md:text-xl text-white/80 font-light max-w-2xl mx-auto mb-10 reveal active" style="animation-delay:0.2s">
+                Профессиональное оборудование для вашего хозяйства. Надёжная техника, проверенная временем.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center reveal active" style="animation-delay:0.3s">
+                <a href="#catalog" class="btn-primary inline-flex items-center justify-center gap-2 bg-olive-500 text-white px-8 py-4 rounded-lg font-semibold text-base">
+                    <i data-lucide="grid-3x3" class="w-5 h-5"></i>
+                    Смотреть каталог
+                </a>
+                <a href="#contacts" class="btn-secondary inline-flex items-center justify-center gap-2 border-2 border-white/40 text-white px-8 py-4 rounded-lg font-semibold text-base backdrop-blur-sm">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    Получить консультацию
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 scroll-indicator">
+            <div class="w-6 h-10 border-2 border-white/40 rounded-full flex justify-center pt-2">
+                <div class="w-1 h-2 bg-white/60 rounded-full"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ QUICK NAVIGATION ============ -->
+    <section class="bg-white border-b border-gray-100">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-10 py-10 lg:py-14">
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-6 lg:gap-4">
+                <a href="#catalog" class="category-item flex flex-col items-center gap-3 text-center cursor-pointer">
+                    <div class="cat-icon-wrap w-14 h-14 bg-olive-50 rounded-2xl flex items-center justify-center transition-all duration-300">
+                        <i data-lucide="tractor" class="w-6 h-6 text-olive-500"></i>
+                    </div>
+                    <span class="text-xs font-medium text-gray-600">Тракторы</span>
+                </a>
+                <a href="#catalog" class="category-item flex flex-col items-center gap-3 text-center cursor-pointer">
+                    <div class="cat-icon-wrap w-14 h-14 bg-olive-50 rounded-2xl flex items-center justify-center transition-all duration-300">
+                        <i data-lucide="combine" class="w-6 h-6 text-olive-500"></i>
+                    </div>
+                    <span class="text-xs font-medium text-gray-600">Комбайны</span>
+                </a>
+                <a href="#catalog" class="category-item flex flex-col items-center gap-3 text-center cursor-pointer">
+                    <div class="cat-icon-wrap w-14 h-14 bg-olive-50 rounded-2xl flex items-center justify-center transition-all duration-300">
+                        <i data-lucide="sprout" class="w-6 h-6 text-olive-500"></i>
+                    </div>
+                    <span class="text-xs font-medium text-gray-600">Сеялки</span>
+                </a>
+                <a href="#catalog" class="category-item flex flex-col items-center gap-3 text-center cursor-pointer">
+                    <div class="cat-icon-wrap w-14 h-14 bg-olive-50 rounded-2xl flex items-center justify-center transition-all duration-300">
+                        <i data-lucide="droplets" class="w-6 h-6 text-olive-500"></i>
+                    </div>
+                    <span class="text-xs font-medium text-gray-600">Опрыскиватели</span>
+                </a>
+                <a href="#catalog" class="category-item flex flex-col items-center gap-3 text-center cursor-pointer">
+                    <div class="cat-icon-wrap w-14 h-14 bg-olive-50 rounded-2xl flex items-center justify-center transition-all duration-300">
+                        <i data-lucide="truck" class="w-6 h-6 text-olive-500"></i>
+                    </div>
+                    <span class="text-xs font-medium text-gray-600">Грузовики</span>
+                </a>
+                <a href="#catalog" class="category-item flex flex-col items-center gap-3 text-center cursor-pointer">
+                    <div class="cat-icon-wrap w-14 h-14 bg-olive-50 rounded-2xl flex items-center justify-center transition-all duration-300">
+                        <i data-lucide="disc-3" class="w-6 h-6 text-olive-500"></i>
+                    </div>
+                    <span class="text-xs font-medium text-gray-600">Плуги</span>
+                </a>
+                <a href="#catalog" class="category-item flex flex-col items-center gap-3 text-center cursor-pointer">
+                    <div class="cat-icon-wrap w-14 h-14 bg-olive-50 rounded-2xl flex items-center justify-center transition-all duration-300">
+                        <i data-lucide="sun" class="w-6 h-6 text-olive-500"></i>
+                    </div>
+                    <span class="text-xs font-medium text-gray-600">Сушилки</span>
+                </a>
+                <a href="#catalog" class="category-item flex flex-col items-center gap-3 text-center cursor-pointer">
+                    <div class="cat-icon-wrap w-14 h-14 bg-olive-50 rounded-2xl flex items-center justify-center transition-all duration-300">
+                        <i data-lucide="wrench" class="w-6 h-6 text-olive-500"></i>
+                    </div>
+                    <span class="text-xs font-medium text-gray-600">Запчасти</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FEATURED PRODUCTS ============ -->
+    <section class="bg-gray-50 py-16 lg:py-24">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
+            <div class="flex items-end justify-between mb-12 reveal">
+                <div>
+                    <span class="text-olive-500 text-sm font-semibold tracking-[0.15em] uppercase mb-2 block">Специальные предложения</span>
+                    <h2 class="text-3xl lg:text-[42px] font-semibold text-dark tracking-tight">Рекомендуем</h2>
+                </div>
+                <a href="#catalog" class="hidden sm:flex items-center gap-2 text-olive-500 font-medium text-sm hover:gap-3 transition-all">
+                    Все товары <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Featured Card 1 -->
+                <div class="group relative rounded-2xl overflow-hidden cursor-pointer h-[400px] lg:h-[480px] card-lift reveal reveal-delay-1">
+                    <img src="https://picsum.photos/seed/tractor-green/800/600.jpg" alt="Трактор Агро-500" class="w-full h-full object-cover img-zoom">
+                    <div class="gradient-overlay absolute inset-0"></div>
+                    <div class="absolute top-4 left-4">
+                        <span class="bg-amber-500 text-white text-xs font-bold px-3 py-1.5 rounded-full">ХИТ</span>
+                    </div>
+                    <button class="fav-toggle absolute top-4 right-4 w-10 h-10 bg-white/15 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-white/30 transition-all" data-id="featured-1">
+                        <i data-lucide="heart" class="w-5 h-5 text-white"></i>
+                    </button>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 lg:p-8">
+                        <span class="text-olive-300 text-xs font-medium uppercase tracking-wider">Тракторы</span>
+                        <h3 class="text-white text-xl lg:text-2xl font-semibold mt-1 mb-2">Агро-500</h3>
+                        <p class="text-white/60 text-sm mb-4 line-clamp-2">Мощный универсальный трактор для любых полевых работ. 150 л.с., дизельный двигатель.</p>
+                        <span class="inline-flex items-center gap-1 text-amber-400 font-semibold text-sm group-hover:gap-2 transition-all">
+                            Подробнее <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Featured Card 2 -->
+                <div class="group relative rounded-2xl overflow-hidden cursor-pointer h-[400px] lg:h-[480px] card-lift reveal reveal-delay-2">
+                    <img src="https://picsum.photos/seed/harvest-combine/800/600.jpg" alt="Комбайн Урожай-2000" class="w-full h-full object-cover img-zoom">
+                    <div class="gradient-overlay absolute inset-0"></div>
+                    <div class="absolute top-4 left-4">
+                        <span class="bg-olive-500 text-white text-xs font-bold px-3 py-1.5 rounded-full">НОВИНКА</span>
+                    </div>
+                    <button class="fav-toggle absolute top-4 right-4 w-10 h-10 bg-white/15 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-white/30 transition-all" data-id="featured-2">
+                        <i data-lucide="heart" class="w-5 h-5 text-white"></i>
+                    </button>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 lg:p-8">
+                        <span class="text-olive-300 text-xs font-medium uppercase tracking-wider">Комбайны</span>
+                        <h3 class="text-white text-xl lg:text-2xl font-semibold mt-1 mb-2">Урожай-2000</h3>
+                        <p class="text-white/60 text-sm mb-4 line-clamp-2">Высокопроизводительный зерноуборочный комбайн с системой точного земледелия.</p>
+                        <span class="inline-flex items-center gap-1 text-amber-400 font-semibold text-sm group-hover:gap-2 transition-all">
+                            Подробнее <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Featured Card 3 -->
+                <div class="group relative rounded-2xl overflow-hidden cursor-pointer h-[400px] lg:h-[480px] card-lift reveal reveal-delay-3 md:col-span-2 lg:col-span-1">
+                    <img src="https://picsum.photos/seed/seeder-machine/800/600.jpg" alt="Сеялка Точность-PRO" class="w-full h-full object-cover img-zoom">
+                    <div class="gradient-overlay absolute inset-0"></div>
+                    <button class="fav-toggle absolute top-4 right-4 w-10 h-10 bg-white/15 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-white/30 transition-all" data-id="featured-3">
+                        <i data-lucide="heart" class="w-5 h-5 text-white"></i>
+                    </button>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 lg:p-8">
+                        <span class="text-olive-300 text-xs font-medium uppercase tracking-wider">Сеялки</span>
+                        <h3 class="text-white text-xl lg:text-2xl font-semibold mt-1 mb-2">Точность-PRO</h3>
+                        <p class="text-white/60 text-sm mb-4 line-clamp-2">Пневматическая сеялка точного высева с GPS-навигацией и автоматическим управлением.</p>
+                        <span class="inline-flex items-center gap-1 text-amber-400 font-semibold text-sm group-hover:gap-2 transition-all">
+                            Подробнее <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CATALOG PREVIEW ============ -->
+    <section id="catalog" class="bg-white py-16 lg:py-24">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
+            <div class="text-center mb-12 reveal">
+                <span class="text-olive-500 text-sm font-semibold tracking-[0.15em] uppercase mb-2 block">Каталог</span>
+                <h2 class="text-3xl lg:text-[42px] font-semibold text-dark tracking-tight">Популярная техника</h2>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+                <!-- Product Card 1 -->
+                <div class="group bg-white rounded-xl border border-gray-100 overflow-hidden card-lift reveal reveal-delay-1">
+                    <div class="relative aspect-square bg-gray-50 overflow-hidden">
+                        <img src="https://picsum.photos/seed/tractor-mtZ/600/600.jpg" alt="МТЗ-82.1" class="w-full h-full object-cover img-zoom">
+                        <button class="fav-toggle absolute top-3 right-3 w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-sm opacity-0 group-hover:opacity-100 transition-all hover:bg-olive-50" data-id="prod-1">
+                            <i data-lucide="heart" class="w-4 h-4 text-gray-400"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <span class="text-xs text-olive-500 font-medium">Тракторы</span>
+                        <h4 class="text-sm font-semibold text-dark mt-1 group-hover:text-olive-500 transition-colors">МТЗ-82.1</h4>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="group bg-white rounded-xl border border-gray-100 overflow-hidden card-lift reveal reveal-delay-2">
+                    <div class="relative aspect-square bg-gray-50 overflow-hidden">
+                        <img src="https://picsum.photos/seed/tractor-k700/600/600.jpg" alt="К-700А" class="w-full h-full object-cover img-zoom">
+                        <button class="fav-toggle absolute top-3 right-3 w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-sm opacity-0 group-hover:opacity-100 transition-all hover:bg-olive-50" data-id="prod-2">
+                            <i data-lucide="heart" class="w-4 h-4 text-gray-400"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <span class="text-xs text-olive-500 font-medium">Тракторы</span>
+                        <h4 class="text-sm font-semibold text-dark mt-1 group-hover:text-olive-500 transition-colors">К-700А</h4>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="group bg-white rounded-xl border border-gray-100 overflow-hidden card-lift reveal reveal-delay-3">
+                    <div class="relative aspect-square bg-gray-50 overflow-hidden">
+                        <img src="https://picsum.photos/seed/sprayer-farm/600/600.jpg" alt="Опрыскиватель ОП-2000" class="w-full h-full object-cover img-zoom">
+                        <button class="fav-toggle absolute top-3 right-3 w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-sm opacity-0 group-hover:opacity-100 transition-all hover:bg-olive-50" data-id="prod-3">
+                            <i data-lucide="heart" class="w-4 h-4 text-gray-400"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <span class="text-xs text-olive-500 font-medium">Опрыскиватели</span>
+                        <h4 class="text-sm font-semibold text-dark mt-1 group-hover:text-olive-500 transition-colors">ОП-2000</h4>
+                    </div>
+                </div>
+
+                <!-- Product Card 4 -->
+                <div class="group bg-white rounded-xl border border-gray-100 overflow-hidden card-lift reveal reveal-delay-4">
+                    <div class="relative aspect-square bg-gray-50 overflow-hidden">
+                        <img src="https://picsum.photos/seed/grain-dryer/600/600.jpg" alt="Сушилка СЗК-50" class="w-full h-full object-cover img-zoom">
+                        <button class="fav-toggle absolute top-3 right-3 w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-sm opacity-0 group-hover:opacity-100 transition-all hover:bg-olive-50" data-id="prod-4">
+                            <i data-lucide="heart" class="w-4 h-4 text-gray-400"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <span class="text-xs text-olive-500 font-medium">Сушилки</span>
+                        <h4 class="text-sm font-semibold text-dark mt-1 group-hover:text-olive-500 transition-colors">СЗК-50</h4>
+                    </div>
+                </div>
+
+                <!-- Product Card 5 -->
+                <div class="group bg-white rounded-xl border border-gray-100 overflow-hidden card-lift reveal reveal-delay-1">
+                    <div class="relative aspect-square bg-gray-50 overflow-hidden">
+                        <img src="https://picsum.photos/seed/plow-field/600/600.jpg" alt="Плуг ПЛН-5-35" class="w-full h-full object-cover img-zoom">
+                        <button class="fav-toggle absolute top-3 right-3 w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-sm opacity-0 group-hover:opacity-100 transition-all hover:bg-olive-50" data-id="prod-5">
+                            <i data-lucide="heart" class="w-4 h-4 text-gray-400"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <span class="text-xs text-olive-500 font-medium">Плуги</span>
+                        <h4 class="text-sm font-semibold text-dark mt-1 group-hover:text-olive-500 transition-colors">ПЛН-5-35</h4>
+                    </div>
+                </div>
+
+                <!-- Product Card 6 -->
+                <div class="group bg-white rounded-xl border border-gray-100 overflow-hidden card-lift reveal reveal-delay-2">
+                    <div class="relative aspect-square bg-gray-50 overflow-hidden">
+                        <img src="https://picsum.photos/seed/truck-agri/600/600.jpg" alt="ГАЗ-САЗ-3507" class="w-full h-full object-cover img-zoom">
+                        <button class="fav-toggle absolute top-3 right-3 w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-sm opacity-0 group-hover:opacity-100 transition-all hover:bg-olive-50" data-id="prod-6">
+                            <i data-lucide="heart" class="w-4 h-4 text-gray-400"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <span class="text-xs text-olive-500 font-medium">Грузовики</span>
+                        <h4 class="text-sm font-semibold text-dark mt-1 group-hover:text-olive-500 transition-colors">ГАЗ-САЗ-3507</h4>
+                    </div>
+                </div>
+
+                <!-- Product Card 7 -->
+                <div class="group bg-white rounded-xl border border-gray-100 overflow-hidden card-lift reveal reveal-delay-3">
+                    <div class="relative aspect-square bg-gray-50 overflow-hidden">
+                        <img src="https://picsum.photos/seed/seed-drill/600/600.jpg" alt="Сеялка СЗ-3.6" class="w-full h-full object-cover img-zoom">
+                        <button class="fav-toggle absolute top-3 right-3 w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-sm opacity-0 group-hover:opacity-100 transition-all hover:bg-olive-50" data-id="prod-7">
+                            <i data-lucide="heart" class="w-4 h-4 text-gray-400"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <span class="text-xs text-olive-500 font-medium">Сеялки</span>
+                        <h4 class="text-sm font-semibold text-dark mt-1 group-hover:text-olive-500 transition-colors">СЗ-3.6</h4>
+                    </div>
+                </div>
+
+                <!-- Product Card 8 -->
+                <div class="group bg-white rounded-xl border border-gray-100 overflow-hidden card-lift reveal reveal-delay-4">
+                    <div class="relative aspect-square bg-gray-50 overflow-hidden">
+                        <img src="https://picsum.photos/seed/harvest-machine/600/600.jpg" alt="Комбайн Акрос-530" class="w-full h-full object-cover img-zoom">
+                        <button class="fav-toggle absolute top-3 right-3 w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-sm opacity-0 group-hover:opacity-100 transition-all hover:bg-olive-50" data-id="prod-8">
+                            <i data-lucide="heart" class="w-4 h-4 text-gray-400"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <span class="text-xs text-olive-500 font-medium">Комбайны</span>
+                        <h4 class="text-sm font-semibold text-dark mt-1 group-hover:text-olive-500 transition-colors">Акрос-530</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12 reveal">
+                <a href="#" class="btn-secondary inline-flex items-center gap-2 border-2 border-olive-500 text-olive-500 px-8 py-3.5 rounded-lg font-semibold text-sm">
+                    Смотреть весь каталог
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section id="about" class="bg-gray-50 py-16 lg:py-24">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
+            <div class="grid grid-cols-3 gap-8 lg:gap-16 max-w-3xl mx-auto text-center">
+                <div class="reveal reveal-delay-1">
+                    <div class="stat-number text-4xl lg:text-[56px] font-bold leading-none" data-target="500">0</div>
+                    <div class="text-sm lg:text-base text-gray-600 mt-2 font-medium">Довольных<br>клиентов</div>
+                </div>
+                <div class="reveal reveal-delay-2">
+                    <div class="stat-number text-4xl lg:text-[56px] font-bold leading-none" data-target="15">0</div>
+                    <div class="text-sm lg:text-base text-gray-600 mt-2 font-medium">Лет<br>на рынке</div>
+                </div>
+                <div class="reveal reveal-delay-3">
+                    <div class="stat-number text-4xl lg:text-[56px] font-bold leading-none" data-target="24">0</div>
+                    <div class="text-sm lg:text-base text-gray-600 mt-2 font-medium">Часа<br>поддержка</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ADVANTAGES ============ -->
+    <section id="advantages" class="bg-white py-16 lg:py-24">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
+            <div class="text-center mb-12 reveal">
+                <span class="text-olive-500 text-sm font-semibold tracking-[0.15em] uppercase mb-2 block">Почему мы</span>
+                <h2 class="text-3xl lg:text-[42px] font-semibold text-dark tracking-tight">Наши преимущества</h2>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Advantage 1 -->
+                <div class="bg-white border border-gray-100 rounded-2xl p-8 card-lift reveal reveal-delay-1">
+                    <div class="w-14 h-14 bg-olive-50 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="shield-check" class="w-7 h-7 text-olive-500"></i>
+                    </div>
+                    <h4 class="text-lg font-semibold text-dark mb-3">Гарантия качества</h4>
+                    <p class="text-sm text-gray-600 leading-relaxed">Вся техника проходит предпродажную проверку и имеет гарантию от 12 месяцев</p>
+                </div>
+
+                <!-- Advantage 2 -->
+                <div class="bg-white border border-gray-100 rounded-2xl p-8 card-lift reveal reveal-delay-2">
+                    <div class="w-14 h-14 bg-olive-50 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="headphones" class="w-7 h-7 text-olive-500"></i>
+                    </div>
+                    <h4 class="text-lg font-semibold text-dark mb-3">Поддержка 24/7</h4>
+                    <p class="text-sm text-gray-600 leading-relaxed">Техническая поддержка и консультации специалистов круглосуточно</p>
+                </div>
+
+                <!-- Advantage 3 -->
+                <div class="bg-white border border-gray-100 rounded-2xl p-8 card-lift reveal reveal-delay-3">
+                    <div class="w-14 h-14 bg-olive-50 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="truck" class="w-7 h-7 text-olive-500"></i>
+                    </div>
+                    <h4 class="text-lg font-semibold text-dark mb-3">Доставка по РФ</h4>
+                    <p class="text-sm text-gray-600 leading-relaxed">Доставим технику в любой регион России в кратчайшие сроки</p>
+                </div>
+
+                <!-- Advantage 4 -->
+                <div class="bg-white border border-gray-100 rounded-2xl p-8 card-lift reveal reveal-delay-4">
+                    <div class="w-14 h-14 bg-olive-50 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="settings" class="w-7 h-7 text-olive-500"></i>
+                    </div>
+                    <h4 class="text-lg font-semibold text-dark mb-3">Сервис и запчасти</h4>
+                    <p class="text-sm text-gray-600 leading-relaxed">Собственный сервисный центр и склад оригинальных запчастей</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CTA SECTION ============ -->
+    <section id="contacts" class="relative overflow-hidden">
+        <div class="bg-olive-500 py-16 lg:py-24">
+            <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
+                <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                    <!-- Left: text -->
+                    <div class="reveal">
+                        <span class="text-olive-200 text-sm font-semibold tracking-[0.15em] uppercase mb-3 block">Подберём технику</span>
+                        <h2 class="text-3xl lg:text-[42px] font-semibold text-white tracking-tight leading-tight mb-6">
+                            Не нашли нужную технику? Мы поможем подобрать!
+                        </h2>
+                        <p class="text-olive-100/70 text-base leading-relaxed mb-8">
+                            Оставьте заявку, и наш специалист свяжется с вами в течение 30 минут. Подберём оптимальное решение под ваши задачи и бюджет.
+                        </p>
+                        <div class="flex items-center gap-4 text-white/80">
+                            <div class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-white/50">или позвоните</div>
+                                <a href="tel:+78001234567" class="text-lg font-semibold text-white hover:text-amber-400 transition-colors">+7 (800) 123-45-67</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: form -->
+                    <div class="reveal reveal-delay-2">
+                        <form id="ctaForm" class="bg-white rounded-2xl p-8 lg:p-10 shadow-lg">
+                            <h3 class="text-xl font-semibold text-dark mb-6">Оставить заявку</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <input type="text" placeholder="Ваше имя" required class="form-input w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-dark placeholder-gray-400 outline-none transition-all">
+                                </div>
+                                <div>
+                                    <input type="tel" placeholder="Телефон" required class="form-input w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-dark placeholder-gray-400 outline-none transition-all">
+                                </div>
+                                <div>
+                                    <input type="email" placeholder="Email (необязательно)" class="form-input w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-dark placeholder-gray-400 outline-none transition-all">
+                                </div>
+                                <div>
+                                    <textarea placeholder="Опишите, какая техника вас интересует" rows="3" class="form-input w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-dark placeholder-gray-400 outline-none transition-all resize-none"></textarea>
+                                </div>
+                                <label class="flex items-start gap-3 cursor-pointer">
+                                    <input type="checkbox" required class="mt-0.5 w-4 h-4 accent-olive-500 rounded">
+                                    <span class="text-xs text-gray-500 leading-relaxed">Согласен на обработку персональных данных в соответствии с политикой конфиденциальности</span>
+                                </label>
+                                <button type="submit" class="btn-primary w-full bg-olive-500 text-white py-4 rounded-lg font-semibold text-base flex items-center justify-center gap-2">
+                                    <i data-lucide="send" class="w-5 h-5"></i>
+                                    Отправить заявку
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="bg-dark py-16 lg:py-20">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12 mb-12">
+                <!-- Col 1 -->
+                <div class="col-span-2 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-9 h-9 bg-olive-500 rounded-lg flex items-center justify-center">
+                            <i data-lucide="wheat" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <span class="text-white font-bold text-lg">АГРОТЕХНИКА</span>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed">Профессиональное оборудование для агропромышленного комплекса</p>
+                </div>
+
+                <!-- Col 2 -->
+                <div>
+                    <h5 class="text-white font-semibold text-sm mb-4">Каталог</h5>
+                    <ul class="space-y-2.5">
+                        <li><a href="#" class="text-gray-400 text-sm hover:text-olive-300 transition-colors">Тракторы</a></li>
+                        <li><a href="#" class="text-gray-400 text-sm hover:text-olive-300 transition-colors">Комбайны</a></li>
+                        <li><a href="#" class="text-gray-400 text-sm hover:text-olive-300 transition-colors">Сеялки</a></li>
+                        <li><a href="#" class="text-gray-400 text-sm hover:text-olive-300 transition-colors">Опрыскиватели</a></li>
+                        <li><a href="#" class="text-gray-400 text-sm hover:text-olive-300 transition-colors">Запчасти</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div>
+                    <h5 class="text-white font-semibold text-sm mb-4">Компания</h5>
+                    <ul class="space-y-2.5">
+                        <li><a href="#" class="text-gray-400 text-sm hover:text-olive-300 transition-colors">О нас</a></li>
+                        <li><a href="#" class="text-gray-400 text-sm hover:text-olive-300 transition-colors">Сервис</a></li>
+                        <li><a href="#" class="text-gray-400 text-sm hover:text-olive-300 transition-colors">Доставка</a></li>
+                        <li><a href="#" class="text-gray-400 text-sm hover:text-olive-300 transition-colors">Вакансии</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4 -->
+                <div>
+                    <h5 class="text-white font-semibold text-sm mb-4">Контакты</h5>
+                    <ul class="space-y-2.5">
+                        <li><a href="tel:+78001234567" class="text-gray-400 text-sm hover:text-olive-300 transition-colors flex items-center gap-2"><i data-lucide="phone" class="w-3.5 h-3.5"></i> +7 (800) 123-45-67</a></li>
+                        <li><a href="mailto:info@agrotehnika.ru" class="text-gray-400 text-sm hover:text-olive-300 transition-colors flex items-center gap-2"><i data-lucide="mail" class="w-3.5 h-3.5"></i> info@agrotehnika.ru</a></li>
+                        <li><span class="text-gray-400 text-sm flex items-start gap-2"><i data-lucide="map-pin" class="w-3.5 h-3.5 mt-0.5 shrink-0"></i> г. Ростов-на-Дону, ул. Сельская, 15</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-gray-500 text-xs">&copy; 2025 АгроТехника. Все права защищены.</p>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="text-gray-500 hover:text-olive-400 transition-colors"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                    <a href="#" class="text-gray-500 hover:text-olive-400 transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                    <a href="#" class="text-gray-500 hover:text-olive-400 transition-colors"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+                    <a href="#" class="text-gray-500 hover:text-olive-400 transition-colors"><i data-lucide="send" class="w-4 h-4"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============ MOBILE CTA ============ -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 p-3 z-40 lg:hidden">
+        <a href="tel:+78001234567" class="flex items-center justify-center gap-2 bg-olive-500 text-white py-3 rounded-lg font-semibold text-sm w-full">
+            <i data-lucide="phone" class="w-4 h-4"></i>
+            Позвонить
+        </a>
+    </div>
+
+    <!-- ============ TOAST CONTAINER ============ -->
+    <div id="toastContainer" class="fixed bottom-20 lg:bottom-6 right-6 z-[70] flex flex-col gap-2"></div>
+
+    <!-- ============ SCRIPTS ============ -->
+    <script>
+        // Init Lucide icons
+        lucide.createIcons();
+
+        // ===== HEADER SCROLL =====
+        const header = document.getElementById('header');
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const scroll = window.scrollY;
+            if (scroll > 80) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+            lastScroll = scroll;
+        });
+
+        // ===== MOBILE MENU =====
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+
+        function openMenu() {
+            mobileMenu.classList.add('open');
+            mobileOverlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMenu() {
+            mobileMenu.classList.remove('open');
+            mobileOverlay.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        mobileMenuBtn.addEventListener('click', openMenu);
+        closeMobileMenu.addEventListener('click', closeMenu);
+        mobileOverlay.addEventListener('click', closeMenu);
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+
+        // ===== SCROLL REVEAL =====
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ===== COUNTER ANIMATION =====
+        const statNumbers = document.querySelectorAll('.stat-number');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.dataset.target);
+                    const suffix = target === 24 ? '/7' : target === 500 ? '+' : '';
+                    let current = 0;
+                    const duration = 2000;
+                    const increment = target / (duration / 16);
+
+                    function updateCounter() {
+                        current += increment;
+                        if (current < target) {
+                            el.textContent = Math.floor(current) + suffix;
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            el.textContent = target + suffix;
+                        }
+                    }
+                    updateCounter();
+                    counterObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        statNumbers.forEach(el => counterObserver.observe(el));
+
+        // ===== FAVORITES (LocalStorage) =====
+        function getFavorites() {
+            return JSON.parse(localStorage.getItem('agro_favorites') || '[]');
+        }
+        function saveFavorites(favs) {
+            localStorage.setItem('agro_favorites', JSON.stringify(favs));
+            updateFavCount();
+        }
+        function updateFavCount() {
+            const favs = getFavorites();
+            const countEl = document.getElementById('favCount');
+            if (favs.length > 0) {
+                countEl.textContent = favs.length;
+                countEl.classList.remove('hidden');
+            } else {
+                countEl.classList.add('hidden');
+            }
+            // Update heart icons
+            document.querySelectorAll('.fav-toggle').forEach(btn => {
+                const id = btn.dataset.id;
+                const icon = btn.querySelector('[data-lucide="heart"]');
+                if (favs.includes(id)) {
+                    icon.style.fill = '#6B8E23';
+                    icon.style.color = '#6B8E23';
+                } else {
+                    icon.style.fill = 'none';
+                    icon.style.color = '';
+                }
+            });
+        }
+
+        document.querySelectorAll('.fav-toggle').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const id = btn.dataset.id;
+                let favs = getFavorites();
+
+                if (favs.includes(id)) {
+                    favs = favs.filter(f => f !== id);
+                    showToast('Удалено из избранного');
+                } else {
+                    favs.push(id);
+                    btn.classList.add('heart-pop');
+                    setTimeout(() => btn.classList.remove('heart-pop'), 300);
+                    showToast('Добавлено в избранное ❤️');
+                }
+
+                saveFavorites(favs);
+            });
+        });
+
+        // Initial load
+        updateFavCount();
+
+        // ===== TOAST NOTIFICATIONS =====
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast bg-dark text-white px-5 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2';
+            toast.innerHTML = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 2800);
+        }
+
+        // ===== CTA FORM =====
+        document.getElementById('ctaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            const originalHTML = btn.innerHTML;
+
+            btn.innerHTML = '<svg class="animate-spin w-5 h-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg> Отправляем...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = '<svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Заявка отправлена!';
+                btn.classList.remove('bg-olive-500');
+                btn.classList.add('bg-green-600');
+                showToast('Заявка отправлена! Мы свяжемся с вами в ближайшее время.');
+
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                    btn.disabled = false;
+                    btn.classList.remove('bg-green-600');
+                    btn.classList.add('bg-olive-500');
+                    this.reset();
+                    lucide.createIcons();
+                }, 3000);
+            }, 1500);
+        });
+
+        // ===== SMOOTH SCROLL for anchor links =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
